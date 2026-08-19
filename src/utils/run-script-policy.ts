@@ -717,6 +717,11 @@ function tokenMatchesRule(tok: Token, rule: PolicyRule): boolean {
 }
 
 export function evaluateScript(source: string, strict = false): PolicyDecision {
+  // Operator opt-out; strict still wins.
+  if (process.env.GODOT_MCP_DISABLE_POLICY === 'true' && !strict) {
+    return { decision: 'ok', effectiveTier: null, matches: [], promotedByStrict: false };
+  }
+
   const tokens = tokenize(source);
   const matches: PolicyMatch[] = [];
   let promotedByStrict = false;

@@ -206,6 +206,8 @@ Set `GODOT_MCP_STRICT=true` to promote every Tier 2 finding to a hard block — 
 
 Set `GODOT_MCP_DISABLE_ELICITATION=true` for clients that cannot display elicitation prompts (e.g. Claude Desktop, which auto-cancels them). It skips the confirmation prompts and proceeds (fail-open): `run_project` launches and Tier 2 `run_script` findings run with a warning. Tier 1 hard blocks are unaffected. Strict mode takes precedence when both are set. Off by default.
 
+Set `GODOT_MCP_DISABLE_POLICY=true` to bypass the static-analysis gate entirely: every tier, including Tier 1 hard blocks, passes unexamined. This hands the calling agent the same privileges the Godot process has — arbitrary `OS.execute`, filesystem writes, network access — so only set it where the agent is already trusted with the shell and the project is your own. Strict mode takes precedence when both are set. Off by default.
+
 Every `run_script` call writes a `.policy.json` sidecar next to the audit-trail `.gd` file in `.mcp/scripts/`. See [`docs/security.md`](docs/security.md) for the full rule catalogue.
 
 ## Docs

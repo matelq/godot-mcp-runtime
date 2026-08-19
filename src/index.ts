@@ -117,6 +117,13 @@ class GodotMcpServer {
         '[SERVER] Elicitation disabled (GODOT_MCP_DISABLE_ELICITATION=true); confirmation prompts auto-accepted',
       );
     }
+    if (process.env.GODOT_MCP_DISABLE_POLICY === 'true') {
+      console.error(
+        this.ctx.strictMode
+          ? '[SERVER] GODOT_MCP_DISABLE_POLICY ignored: strict mode keeps the static-analysis gate'
+          : '[SERVER] Static-analysis gate disabled (GODOT_MCP_DISABLE_POLICY=true); all tiers pass',
+      );
+    }
 
     this.setupToolHandlers();
 
