@@ -11,7 +11,7 @@
  */
 
 import { existsSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import type { OperationParams, ToolResponse } from '../mcp.types.js';
 import { createErrorResponse } from './error-response.js';
 import { ok, err, type Result } from './result.js';
@@ -247,7 +247,8 @@ export function parseProjectArgs(
       ]),
     );
   }
-  return ok({ projectPath: raw as ProjectPath });
+  // Bridge always reports absolute paths.
+  return ok({ projectPath: resolve(raw) as ProjectPath });
 }
 
 /**
