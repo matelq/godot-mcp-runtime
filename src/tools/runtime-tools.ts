@@ -937,6 +937,11 @@ export async function handleRunProject(
 
       const recentErrors = runner.getRecentErrors(20);
       const errorTail = recentErrors.length > 0 ? `\nLast stderr:\n${recentErrors.join('\n')}` : '';
+      // waitForBridge can fail for reasons other than the deadline — a project
+      // path mismatch or a missing session token both return early. Surface
+      // that detail instead of letting the generic timeout wording misreport
+      // it (the attached-mode branch below already does).
+      const bridgeDetail = bridgeResult.error ? `\nBridge: ${bridgeResult.error}` : '';
       const expected = runner.activeBridgePort;
       const onDisk = runner.readBakedBridgePort(projectPath);
       const raceDetected = onDisk !== null && expected !== null && onDisk !== expected;
@@ -947,6 +952,7 @@ export async function handleRunProject(
         `${racePrefix}Godot process started, but the MCP bridge did not respond within ${BRIDGE_WAIT_SPAWNED_TIMEOUT_MS / 1000} seconds.`,
         '- The bridge listener never came up — likely an early _ready error or a stuck process holding the port',
         '- Session has been torn down; retry run_project to start a new one',
+        bridgeDetail,
         errorTail,
       ];
       if (isBackground) {
